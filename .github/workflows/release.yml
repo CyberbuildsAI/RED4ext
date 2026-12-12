@@ -113,20 +113,4 @@ jobs:
             build/install/${{ env.RED4EXT_PACKAGE_NAME }}
             build/install/${{ env.RED4EXT_PACKAGE_SYMBOLS_NAME }}
 
-      - name: Upload package to Nexus Mods
-        if: ${{ !github.event.release.prerelease }}
-        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
-        with:
-          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          mod_id: 14315125999948
-          file_id: 2476822
-          display_name: RED4ext
-          version: ${{ env.RED4EXT_VERSION }}
-          update_mod_version: true
-          primary_mod_manager_download: true
-          filename: build/install/${{ env.RED4EXT_PACKAGE_NAME }}
-          description: |-
-            ${{ github.event.release.html_url }}
-
-            ${{ env.RED4EXT_CHECKSUM_ALGORITHM }}: ${{ env.RED4EXT_CHECKSUM_PACKAGE }}
-          changelog: ${{ github.event.release.html_url }}
+      # This fork does not upload to Nexus Mods: upstream's step publishes to the author's own mod page.
