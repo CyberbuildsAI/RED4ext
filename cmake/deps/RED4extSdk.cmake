@@ -4,7 +4,7 @@ option(RED4EXT_USE_PCH "" ON)
 FetchContent_Declare(
   RED4ext.SDK
   GIT_REPOSITORY  https://github.com/CyberbuildsAI/RED4ext.SDK.git
-  GIT_TAG         e40ca88358b7f2e06731261c038e102b2970042e
+  GIT_TAG         ccc12ca3e6e220d5140148e6f669ef90103aaf11
 )
 FetchContent_MakeAvailable(RED4ext.SDK)
 
